@@ -1,4 +1,5 @@
 """Test the get function."""
+
 from ipsos_credibility_interval import get
 
 
