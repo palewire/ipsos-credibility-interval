@@ -1,41 +1,27 @@
 """Configuration file for the Sphinx documentation builder."""
-from __future__ import annotations
 
-import os
-import sys
-from datetime import datetime
-from typing import Any
-
-# Insert the parent directory into the path
-sys.path.insert(0, os.path.abspath("../ipsos_credibility_interval"))
+from datetime import UTC, datetime
 
 project = "ipsos-credibility-interval"
-year = datetime.now().year
-copyright = f"{year} palewire"
+author = "palewire"
+year = datetime.now(UTC).year
+copyright = f"{year} {author}"
 
-templates_path = ["_templates"]
+language = "en"
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
-
-html_theme = "palewire"
-html_sidebars: dict[Any, Any] = {}
-html_theme_options: dict[Any, Any] = {
-    "canonical_url": f"https://palewi.re/docs/{project}/",
-    "nosidebar": True,
-}
-
-autodoc_member_order = "bysource"
-autodoc_default_options: dict[Any, Any] = {
-    "members": True,
-    "member-order": "bysource",
-    "special-members": "__init__",
-    "undoc-members": True,
-    "show-inheritance": True,
-}
+source_suffix = ".md"
+master_doc = "index"
 
 extensions = [
+    "palewire",
     "myst_parser",
-    "sphinx_click",
-    "sphinx.ext.autodoc",
     "sphinx.ext.napoleon",
-    "sphinxcontrib.mermaid",
+    "sphinx.ext.autodoc",
 ]
+
+html_theme = "palewire"
+# The palewire extension derives the theme's canonical URL from html_baseurl.
+html_baseurl = f"https://palewi.re/docs/{project}/"
+# Keep the existing single-column page without a sidebar.
+palewire_layout = "narrow"
+palewire_navigation = "minimal"

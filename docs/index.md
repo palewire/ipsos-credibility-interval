@@ -6,10 +6,10 @@ The Ipsos credibility interval is a [Bayesian](https://en.wikipedia.org/wiki/Bay
 
 ## Installation
 
-The package is available in the [Python Package Index](https://pypi.org/project/ipsos-credibility-interval/). You can install it with pipenv or another package manager.
+The package is available in the [Python Package Index](https://pypi.org/project/ipsos-credibility-interval/). You can install it with pip or another package manager.
 
 ```bash
-pipenv install ipsos-credibility-interval
+pip install ipsos-credibility-interval
 ```
 
 ## Usage

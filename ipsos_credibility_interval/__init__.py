@@ -1,4 +1,5 @@
 """Calculate Bayesian credibility intervals for online polling using the Ipsos method."""
+
 from __future__ import annotations
 
 import math
@@ -36,7 +37,7 @@ def get(sample_size: int, weight: float = 1.3, confidence_level: float = 0.95) -
     """
     # Use the confidence level to calculate the expected distribution
     p = (1 - confidence_level) / 2
-    z = abs(stats.norm.ppf(p, 0, 1))
+    z = float(abs(stats.norm.ppf(p, 0, 1)))
 
     # Calculate the Ipsos credibility interval
     ici = z * math.sqrt(weight) * (1 / (2 * math.sqrt(sample_size)))
